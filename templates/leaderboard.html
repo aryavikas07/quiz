@@ -1,0 +1,28 @@
+
+{% extends "base.html" %}
+{% block title %}Leaderboard - Quiz App{% endblock %}
+{% block content %}
+  <h2>Leaderboard</h2>
+  {% if not board %}
+    <p>No scores yet. Be the first!</p>
+  {% else %}
+    <table class="board">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>User</th>
+          <th>Best Score</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in board %}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ row['username'] }}</td>
+            <td>{{ row['best_score'] }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+{% endblock %}

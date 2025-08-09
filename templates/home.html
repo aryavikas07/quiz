@@ -1,0 +1,11 @@
+
+{% extends "base.html" %}
+{% block title %}Home - Quiz App{% endblock %}
+{% block content %}
+  <h1>Welcome to the Quiz App</h1>
+  {% if user %}
+    <p>Ready, {{ user }}? <a href="{{ url_for('quiz') }}">Start/Resume the quiz</a>.</p>
+  {% else %}
+    <p>Please <a href="{{ url_for('login') }}">log in</a> or <a href="{{ url_for('register') }}">create an account</a> to take the quiz.</p>
+  {% endif %}
+{% endblock %}

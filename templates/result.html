@@ -1,0 +1,14 @@
+
+{% extends "base.html" %}
+{% block title %}Result - Quiz App{% endblock %}
+{% block content %}
+  <div class="result card {{ result_class }}">
+    <h2>Great job, {{ user }}!</h2>
+    <p>Your score: <strong>{{ score }}</strong> / {{ total }}</p>
+    <p class="message">{{ message }}</p>
+    <div class="actions">
+      <a href="{{ url_for('quiz') }}">Retake</a>
+      <a href="{{ url_for('leaderboard') }}">View Leaderboard</a>
+    </div>
+  </div>
+{% endblock %}
